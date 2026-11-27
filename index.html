@@ -53,7 +53,9 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 @keyframes spin{to{transform:rotate(360deg)}}
 .banner h2{font-family:var(--display);font-weight:400;font-size:clamp(22px,3.8vw,34px);margin:0 0 6px;line-height:1.25;text-wrap:balance}
 .banner p{color:var(--dim);margin:0 0 16px;line-height:1.7;font-size:14px}
-.pulls{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:2}
+.pulls{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;z-index:2}
+.pulls #pull10{order:-1;width:min(430px,100%);padding:20px 28px}
+.pulls #pull1{order:0}.pulls .autoBtn{order:1}
 .pull{position:relative;border:0;border-radius:16px;padding:14px 22px;color:#1a0b00;font-weight:900;font-size:16px;
   background:linear-gradient(180deg,#fff3b0,#ffcf3d 45%,#ff9a1f);box-shadow:0 6px 0 #a35a00,0 0 30px #ffcf3d55;transition:transform .08s}
 .pull:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #a35a00}
@@ -214,8 +216,8 @@ td img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position
 .slot.wait::after{content:"TAP!";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--display);font-size:clamp(14px,3vw,26px);color:#fff;text-shadow:0 0 10px var(--hot),0 0 20px var(--hot);animation:blink .5s steps(2) infinite;pointer-events:none}
 @keyframes quake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-2px,1px) rotate(-1deg)}50%{transform:translate(2px,-1px) rotate(1deg)}75%{transform:translate(-1px,-2px)}}
 @keyframes blink{50%{opacity:.2}}
-.result-bar{position:relative;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-bottom:18px;width:100%}
-.result-bar #again10{order:1;flex:1 1 100%;margin:0 auto}
+.result-bar{position:relative;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:18px;width:100%}
+.result-bar #again10{order:1;min-width:min(300px,86vw);padding:18px 34px}
 .result-bar #again1{order:2}.result-bar .autoBtn{order:3}.result-bar #closeStage{order:4}
 .result-bar .sum{width:100%;text-align:center;font-weight:900;font-size:15px;min-height:1.4em}
 .skip{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:75;background:#000a;border:1px solid #fff4;color:#fff;border-radius:999px;padding:8px 16px;font-weight:900}
@@ -373,6 +375,7 @@ td img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position
 </div>
 
 <div id="stage" class="ov" hidden>
+  <div id="board"></div>
   <div class="result-bar" id="resBar" hidden>
     <div class="sum" id="resSum"></div>
     <button class="pull" id="again1">もう1回<small class="cost1">チケット1枚</small></button>
@@ -380,7 +383,6 @@ td img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position
     <button class="ghost autoBtn" aria-pressed="false">オート連続：OFF</button>
     <button class="ghost" id="closeStage">ロビーへ戻る</button>
   </div>
-  <div id="board"></div>
 </div>
 <div id="gate" class="ov" hidden><div class="orb o-R" id="orb"></div><div class="gate-txt" id="gateTxt"></div></div>
 <div id="cutin" class="ov" hidden><div class="rays"></div><div class="cut-card" id="cutCard"></div><div class="cut-txt" id="cutTxt"></div><div class="cut-sub">タップで次へ</div></div>
